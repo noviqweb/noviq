@@ -55,11 +55,10 @@ p{max-width:68ch}
 
 /* Bakgrunnsmiljø: ett fast lag bak hele siden */
 .env{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.env::before{content:"";position:absolute;inset:-80px;background-image:linear-gradient(rgba(91,155,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(91,155,255,.06) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 60% 30%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 60% 30%,#000 10%,transparent 75%);animation:grid-drift 90s linear infinite}
+.env::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 75% -10%,rgba(40,90,210,.14),transparent 60%),radial-gradient(ellipse 70% 50% at 0% 100%,rgba(30,70,170,.08),transparent 65%),linear-gradient(180deg,#081022 0%,var(--bg) 45%,#060A16 100%)}
 .env i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5}
 .env .o1{width:520px;height:520px;background:rgba(91,155,255,.16);right:-120px;top:-140px;animation:orb 70s var(--ease-io) infinite alternate;animation-delay:-20s}
 .env .o2{width:420px;height:420px;background:rgba(91,155,255,.08);left:-160px;top:55%;animation:orb 84s var(--ease-io) infinite alternate-reverse;animation-delay:-35s}
-@keyframes grid-drift{to{transform:translate(80px,80px)}}
 @keyframes orb{to{transform:translate(-120px,140px) scale(1.15)}}
 body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
 
@@ -100,9 +99,10 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,12,26,.7
 /* ============ HERO: stor tekst, blå silkebølge oppe til høyre ============ */
 .hero{position:relative;overflow:hidden;isolation:isolate;padding:150px 0 0}
 .hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.hero-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(transparent,rgba(7,12,26,.9))}
-.silk{position:absolute;inset:0}
-.silk svg{position:absolute;right:-80px;top:-40px;width:calc(100% + 160px);height:calc(100% + 80px);display:block}
+.hero-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(transparent,rgba(7,12,26,.4))}
+.silk{position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,transparent 22%,rgba(0,0,0,.45) 38%,#000 58%);mask-image:linear-gradient(90deg,transparent 22%,rgba(0,0,0,.45) 38%,#000 58%)}
+.silk .glow{mix-blend-mode:screen}
+.silk svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .silk .sa{animation:sway 22s var(--ease-io) infinite alternate;animation-delay:-6s;transform-origin:100% 0}
 .silk .sb{animation:sway 28s var(--ease-io) infinite alternate-reverse;animation-delay:-11s;transform-origin:100% 50%}
 .silk .sc{animation:sway 34s var(--ease-io) infinite alternate;animation-delay:-4s;transform-origin:100% 0}
@@ -353,7 +353,7 @@ footer{border-top:1px solid var(--border);margin-top:var(--sec);padding:56px 0 4
   .nav ul a{padding:14px 12px;font-size:17px;height:auto}
   .nav ul a::after{left:12px;right:auto;width:24px;bottom:6px}
   .hero{padding:120px 0 0}
-  .silk svg{width:230%;height:auto;right:-20%;top:-30px;opacity:.5}
+  .silk{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 95%);mask-image:linear-gradient(180deg,#000 55%,transparent 95%)}.silk svg{inset:auto;left:auto;right:-5%;top:70px;width:220%;height:auto;opacity:.75}
   .hero-in{padding-bottom:64px}
   .features li{justify-content:flex-start;padding:20px 4px}
   .features ul{grid-template-columns:1fr}
@@ -431,26 +431,38 @@ footer{border-top:1px solid var(--border);margin-top:var(--sec);padding:56px 0 4
   <div class="hero" id="hero">
     <div class="hero-bg" aria-hidden="true">
       <div class="silk">
-        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMin slice" fill="none">
+        <svg viewBox="0 0 1672 941" preserveAspectRatio="xMaxYMin slice" fill="none">
           <defs>
-            <linearGradient id="s1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#06102A" stop-opacity="0"/><stop offset=".5" stop-color="#0C2560"/><stop offset="1" stop-color="#1A4FD6"/></linearGradient>
-            <linearGradient id="s2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#081633" stop-opacity="0"/><stop offset=".6" stop-color="#0E2C74"/><stop offset="1" stop-color="#2463F5"/></linearGradient>
+            <linearGradient id="f1" gradientUnits="userSpaceOnUse" x1="1080" y1="430" x2="1640" y2="80"><stop offset="0" stop-color="#1A4FD6"/><stop offset=".4" stop-color="#0C2560"/><stop offset="1" stop-color="#081A45" stop-opacity=".6"/></linearGradient>
+            <linearGradient id="f2" gradientUnits="userSpaceOnUse" x1="1250" y1="620" x2="1450" y2="900"><stop offset="0" stop-color="#2463F5"/><stop offset=".5" stop-color="#0E2C74" stop-opacity=".85"/><stop offset="1" stop-color="#081633" stop-opacity=".3"/></linearGradient>
+            <linearGradient id="f3" gradientUnits="userSpaceOnUse" x1="1300" y1="520" x2="1500" y2="380"><stop offset="0" stop-color="#0E2C74" stop-opacity=".9"/><stop offset="1" stop-color="#081633" stop-opacity=".5"/></linearGradient>
             <linearGradient id="edge" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2F74FF" stop-opacity="0"/><stop offset=".45" stop-color="#3D82FF"/><stop offset="1" stop-color="#A9C8FF"/></linearGradient>
-            <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+            <linearGradient id="fmg" gradientUnits="userSpaceOnUse" x1="720" y1="0" x2="1260" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+            <mask id="fm" maskUnits="userSpaceOnUse" x="-200" y="-200" width="2200" height="1400"><rect x="-200" y="-200" width="2200" height="1400" fill="url(#fmg)"/></mask>
+            <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12"/></filter>
+            <filter id="halo" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="40"/></filter>
+            <filter id="bloom" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
           </defs>
           <g class="sa">
-            <path fill="url(#s1)" d="M1600 0H1250C1170 170 1070 300 910 390C770 468 630 520 470 560C820 540 1190 470 1600 330Z"/>
-            <path d="M1250 0C1170 170 1070 300 910 390C770 468 630 520 470 560" stroke="#2F74FF" stroke-width="16" filter="url(#soft)" opacity=".5"/>
-            <path class="edge" pathLength="1" d="M1250 0C1170 170 1070 300 910 390C770 468 630 520 470 560" stroke="url(#edge)" stroke-width="2.5"/>
+            <path fill="url(#f1)" d="M1450 -60L1425 0C1380 90 1300 230 1180 350C1040 490 820 600 560 690L640 740C720 715 800 690 900 650C1150 560 1450 470 1672 430L1780 412V-80Z" mask="url(#fm)"/>
+            <path fill="url(#f3)" d="M1780 412L1672 430C1450 470 1150 560 900 650C800 690 720 715 640 740L820 770C900 752 980 725 1050 700C1250 630 1480 560 1672 530L1780 512Z" opacity=".9" mask="url(#fm)"/>
+            <path class="glow" d="M1450 -60L1425 0C1380 90 1300 230 1180 350C1040 490 820 600 560 690" stroke="#2F74FF" stroke-width="90" filter="url(#halo)" opacity=".4"/>
+            <path class="glow" d="M1450 -60L1425 0C1380 90 1300 230 1180 350C1040 490 820 600 560 690" stroke="#3D82FF" stroke-width="16" filter="url(#soft)" opacity=".7"/>
+            <path class="glow" d="M1450 -60L1425 0C1380 90 1300 230 1180 350C1040 490 820 600 560 690" stroke="#A9C8FF" stroke-width="5" filter="url(#bloom)" opacity=".7"/>
+            <path class="edge" pathLength="1" d="M1450 -60L1425 0C1380 90 1300 230 1180 350C1040 490 820 600 560 690" stroke="url(#edge)" stroke-width="2.4"/>
           </g>
           <g class="sb">
-            <path fill="url(#s2)" opacity=".8" d="M1600 410C1310 480 1010 560 650 640C1010 610 1320 580 1600 590Z"/>
-            <path d="M1600 410C1310 480 1010 560 650 640" stroke="#2F74FF" stroke-width="12" filter="url(#soft)" opacity=".45"/>
-            <path class="edge" pathLength="1" d="M1600 410C1310 480 1010 560 650 640" stroke="url(#edge)" stroke-width="2"/>
+            <path fill="url(#f2)" d="M1780 512L1672 530C1480 560 1250 630 1050 700C980 725 900 752 820 770L800 941H1800V512Z" mask="url(#fm)"/>
+            <path class="glow" d="M1780 512L1672 530C1480 560 1250 630 1050 700C980 725 900 752 820 770" stroke="#2F74FF" stroke-width="70" filter="url(#halo)" opacity=".35"/>
+            <path class="glow" d="M1780 512L1672 530C1480 560 1250 630 1050 700C980 725 900 752 820 770" stroke="#3D82FF" stroke-width="12" filter="url(#soft)" opacity=".65"/>
+            <path class="glow" d="M1780 512L1672 530C1480 560 1250 630 1050 700C980 725 900 752 820 770" stroke="#A9C8FF" stroke-width="4" filter="url(#bloom)" opacity=".6"/>
+            <path class="edge" pathLength="1" d="M1780 512L1672 530C1480 560 1250 630 1050 700C980 725 900 752 820 770" stroke="url(#edge)" stroke-width="2"/>
+            <path class="glow" d="M1780 412L1672 430C1450 470 1150 560 900 650C800 690 720 715 640 740" stroke="#3D82FF" stroke-width="8" filter="url(#soft)" opacity=".5"/>
+            <path class="edge" pathLength="1" d="M1780 412L1672 430C1450 470 1150 560 900 650C800 690 720 715 640 740" stroke="url(#edge)" stroke-width="1.6" opacity=".9"/>
           </g>
           <g class="sc">
-            <path class="edge" pathLength="1" d="M1600 120C1470 210 1360 320 1240 450C1160 535 1060 600 960 640" stroke="url(#edge)" stroke-width="1.2" opacity=".55"/>
-            <path class="edge" pathLength="1" d="M1600 700C1300 680 980 700 560 780" stroke="url(#edge)" stroke-width="1" opacity=".35"/>
+            <path class="glow" d="M1760 110L1672 170C1560 250 1400 390 1290 530C1220 620 1160 700 1120 800" stroke="#3D82FF" stroke-width="6" filter="url(#soft)" opacity=".5"/>
+            <path class="edge" pathLength="1" d="M1760 110L1672 170C1560 250 1400 390 1290 530C1220 620 1160 700 1120 800" stroke="url(#edge)" stroke-width="1.3" opacity=".85"/>
           </g>
         </svg>
       </div>
@@ -478,7 +490,7 @@ footer{border-top:1px solid var(--border);margin-top:var(--sec);padding:56px 0 4
     <div class="wrap">
       <div class="sec-head">
         <div><span class="eyebrow">Pakker</span><h2>Tre pakker. Én fast pris.</h2></div>
-        <p>Du betaler én gang for nettsiden, uten månedlige overraskelser. <a href="#pakker">Sammenlign pakkene i detalj</a>.</p>
+        <p>Du betaler én gang for nettsiden, uten månedlige overraskelser.</p>
       </div>
       <div class="plans" data-plans></div>
     </div>
@@ -552,26 +564,6 @@ footer{border-top:1px solid var(--border);margin-top:var(--sec);padding:56px 0 4
     <div class="wrap">
       <div class="plans" data-plans></div>
 
-      <div class="compare">
-        <table>
-          <caption>Sammenlign pakkene</caption>
-          <thead><tr><th scope="col">Hva du får</th><th scope="col">Basic</th><th scope="col">Pro</th><th scope="col">Premium</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Antall sider</th><td>Opptil 3</td><td>Opptil 8</td><td>Opptil 15</td></tr>
-            <tr><th scope="row">Mobilvennlig design</th><td class="yes">Ja</td><td class="yes">Ja</td><td class="yes">Ja</td></tr>
-            <tr><th scope="row">Kontaktskjema</th><td class="yes">Ja</td><td class="yes">Ja</td><td class="yes">Ja</td></tr>
-            <tr><th scope="row">Grunnleggende SEO</th><td class="yes">Ja</td><td class="yes">Ja</td><td class="yes">Ja</td></tr>
-            <tr><th scope="row">Design tilpasset din profil</th><td class="no">Mal</td><td class="yes">Ja</td><td class="yes">Ja</td></tr>
-            <tr><th scope="row">Rediger innholdet selv (CMS)</th><td class="no">–</td><td class="yes">Ja</td><td class="yes">Ja</td></tr>
-            <tr><th scope="row">Besøksstatistikk</th><td class="no">–</td><td class="yes">Ja</td><td class="yes">Ja</td></tr>
-            <tr><th scope="row">Nettbutikk eller timebestilling</th><td class="no">–</td><td class="no">–</td><td class="yes">Ja</td></tr>
-            <tr><th scope="row">Flere språk</th><td class="no">–</td><td class="no">–</td><td class="yes">Ja</td></tr>
-            <tr><th scope="row">Utvidet SEO</th><td class="no">–</td><td class="no">–</td><td class="yes">Ja</td></tr>
-            <tr><th scope="row">Endringsrunder</th><td>1</td><td>2</td><td>3</td></tr>
-            <tr><th scope="row">Prioritet i køen</th><td>Standard</td><td>Høy</td><td>Høyest</td></tr>
-          </tbody>
-        </table>
-      </div>
     </div>
   </section>
 
@@ -624,13 +616,13 @@ footer{border-top:1px solid var(--border);margin-top:var(--sec);padding:56px 0 4
         <div class="faq-group" id="faq-pris">
           <h2>Pris og betaling</h2>
           <details><summary>Hva betyr engangspris?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
-            <div class="ans"><p>Du betaler én gang for at vi designer og bygger nettsiden. Det er ingen månedlig avgift for selve nettsiden.</p><p>Domene og hosting: <span class="placeholder">[Fyll inn: inkludert første år / egen pris per år]</span>.</p></div></details>
+            <div class="ans"><p>Du betaler én gang for nettsiden, etter at den er ferdig. Det er ingen månedlig avgift for selve nettsiden.</p><p>Domene (adressen, for eksempel bedriften.no) og hosting (der nettsiden ligger på nettet) betaler du selv. Det betaler du direkte til leverandøren, ikke til oss, og vi hjelper deg med å sette det opp.</p></div></details>
           <details><summary>Hvordan kan jeg betale?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
             <div class="ans"><p>Du kan betale med Vipps eller faktura. Fakturaen sender vi som PDF på e-post.</p></div></details>
           <details><summary>Må jeg betale alt på forhånd?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
-            <div class="ans"><p><span class="placeholder">[Fyll inn betalingsplan, f.eks. 50 % ved oppstart og 50 % ved lansering]</span></p></div></details>
+            <div class="ans"><p>Nei. Du betaler ingenting på forhånd. Du betaler først når nettsiden er ferdig.</p></div></details>
           <details><summary>Er prisene med eller uten mva.?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
-            <div class="ans"><p>Prisene på nettsiden er oppgitt <span class="placeholder">[eks./inkl.]</span> mva.</p></div></details>
+            <div class="ans"><p>Prisen som står på pakken, er det du betaler. Det kommer ikke mva. eller andre kostnader i tillegg.</p></div></details>
           <details><summary>Hva hvis jeg trenger noe som ikke er med i pakken?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
             <div class="ans"><p>Ta kontakt, så gir vi deg en fast pris på det du trenger før vi setter i gang. Du betaler ikke for noe du ikke har sagt ja til.</p></div></details>
         </div>
@@ -638,7 +630,7 @@ footer{border-top:1px solid var(--border);margin-top:var(--sec);padding:56px 0 4
         <div class="faq-group" id="faq-prosess">
           <h2>Prosess og tid</h2>
           <details><summary>Hvor lang tid tar det å lage en nettside?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
-            <div class="ans"><p>Vi prioriterer bestillinger med høyere pakke foran de andre. Premium blir påbegynt først, deretter Pro og så Basic.</p><p>Hvor lang tid det tar, avhenger også av hvor raskt vi får innholdet fra deg. Ta kontakt, så sier vi hvor fort vi kan komme i gang.</p></div></details>
+            <div class="ans"><p>Hvor lang tid det tar, avhenger av hvor stor nettsiden er og hvor raskt vi får innholdet fra deg. Ta kontakt, så sier vi hvor fort vi kan komme i gang.</p></div></details>
           <details><summary>Hva trenger dere fra meg?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
             <div class="ans"><p>Logo, tekster, bilder og tilgang til domenet ditt hvis du har et. Mangler du noe, hjelper vi deg med å finne løsninger.</p></div></details>
           <details><summary>Kan jeg komme med endringer underveis?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
@@ -654,11 +646,11 @@ footer{border-top:1px solid var(--border);margin-top:var(--sec);padding:56px 0 4
           <details><summary>Kan jeg oppdatere nettsiden selv?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
             <div class="ans"><p>I Pro og Premium får du et publiseringsverktøy (CMS) og en gjennomgang av hvordan du bruker det. I Basic gjør vi endringene for deg.</p></div></details>
           <details><summary>Hvem eier nettsiden?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
-            <div class="ans"><p>Du eier domenet og innholdet ditt. <span class="placeholder">[Fyll inn eventuelle vilkår for kode og design]</span></p></div></details>
+            <div class="ans"><p>Det er du som kjøper nettsiden, som eier den. Domenet, innholdet, designet og koden er ditt, ikke vårt.</p></div></details>
           <details><summary>Hjelper dere med å bli funnet på Google?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
             <div class="ans"><p>Alle pakker har grunnleggende søkemotoroptimalisering. Premium har utvidet SEO med søkeordanalyse og oppsett av Google-bedriftsprofil.</p></div></details>
           <details><summary>Hva skjer hvis noe slutter å virke?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
-            <div class="ans"><p>Ta kontakt på e-post eller telefon, så ser vi på det. <span class="placeholder">[Fyll inn hva som er inkludert av support etter lansering]</span></p></div></details>
+            <div class="ans"><p>Da tar du bare kontakt med oss på e-post eller telefon, så hjelper vi deg med å få den til å virke igjen.</p></div></details>
           <details><summary>Kan jeg oppgradere til en større pakke senere?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
             <div class="ans"><p>Ja. Nettsiden kan bygges videre på, for eksempel med flere sider eller nettbutikk. Ta kontakt, så finner vi en løsning.</p></div></details>
         </div>
@@ -718,9 +710,8 @@ footer{border-top:1px solid var(--border);margin-top:var(--sec);padding:56px 0 4
 
   <section class="sec" style="padding-top:72px">
     <div class="wrap contact-grid">
-      <form id="kontaktskjema" action="https://formspree.io/f/xjyrvyyd" method="POST" novalidate>
+      <form id="kontaktskjema" action="https://formspree.io/f/xljnpvwv" method="POST" novalidate>
         <input type="hidden" name="_subject" value="Ny forespørsel fra noviq-nettsiden">
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="row2">
           <div class="field"><label for="navn">Navn</label><input id="navn" name="navn" autocomplete="name" required placeholder="Ola Nordmann"><span class="err-msg">Skriv inn navnet ditt.</span></div>
           <div class="field"><label for="bedrift">Bedrift <span class="opt">(valgfritt)</span></label><input id="bedrift" name="bedrift" autocomplete="organization" placeholder="Bedriften AS"></div>
@@ -748,7 +739,7 @@ footer{border-top:1px solid var(--border);margin-top:var(--sec);padding:56px 0 4
 
       <aside class="info" aria-label="Kontaktinformasjon">
         <div class="info-card"><svg><use href="#i-phone"/></svg><div><div class="k">Telefon</div><div class="v"><a href="tel:+4790840104">908 40 104</a></div><p>Ring eller send SMS</p></div></div>
-        <div class="info-card"><svg><use href="#i-mail"/></svg><div><div class="k">E-post</div><div class="v"><a href="mailto:mikkelmoen41@gmail.com">mikkelmoen41@gmail.com</a></div><p>Vi svarer innen 2 dager</p></div></div>
+        <div class="info-card"><svg><use href="#i-mail"/></svg><div><div class="k">E-post</div><div class="v"><a href="mailto:Noviqsite@gmail.com">Noviqsite@gmail.com</a></div><p>Vi svarer innen 2 dager</p></div></div>
         <div class="info-card"><svg><use href="#i-clock"/></svg><div><div class="k">Åpningstider</div><div class="v">Når som helst</div><p>Ta kontakt når det passer deg</p></div></div>
         <div class="info-card"><svg><use href="#i-receipt"/></svg><div><div class="k">Betaling</div><div class="v">Vipps og faktura på e-post</div><p><a href="#pakker">Les mer om betaling</a></p></div></div>
       </aside>
@@ -766,7 +757,7 @@ footer{border-top:1px solid var(--border);margin-top:var(--sec);padding:56px 0 4
       </div>
       <div><h4>Sider</h4><ul><li><a href="#hjem">Hjem</a></li><li><a href="#pakker">Pakker</a></li><li><a href="#sporsmal">Spørsmål</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
       <div><h4>Pakker</h4><ul><li><a href="#pakker">Basic</a></li><li><a href="#pakker">Pro</a></li><li><a href="#pakker">Premium</a></li></ul></div>
-      <div><h4>Kontakt</h4><ul><li><a href="tel:+4790840104">908 40 104</a></li><li><a href="mailto:mikkelmoen41@gmail.com">mikkelmoen41@gmail.com</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li><a href="tel:+4790840104">908 40 104</a></li><li><a href="mailto:Noviqsite@gmail.com">Noviqsite@gmail.com</a></li></ul></div>
     </div>
     <div class="copy"><span>© <span id="year">2026</span> Noviq</span><span>Betaling: Vipps · Faktura på e-post</span></div>
   </div>
@@ -777,11 +768,11 @@ footer{border-top:1px solid var(--border);margin-top:var(--sec);padding:56px 0 4
 // ---- Pakker (rediger priser her) ----
 const PLANS = [
   { name:"Basic", for:"For deg som trenger en enkel og profesjonell side som viser hvem du er.", price:"2 990",
-    items:["Opptil 3 sider","Mobilvennlig design fra mal","Kontaktskjema","Grunnleggende SEO","1 endringsrunde","Standard prioritet"] },
+    items:["Opptil 3 sider","Mobilvennlig design fra mal","Kontaktskjema","Grunnleggende SEO","1 endringsrunde"] },
   { name:"Pro", featured:true, for:"For bedrifter som vil ha sitt eget design og oppdatere innholdet selv.", price:"5 990",
-    items:["Opptil 8 sider","Alt i Basic","Design tilpasset din profil","Rediger innholdet selv (CMS)","Besøksstatistikk","2 endringsrunder","Prioriteres foran Basic"] },
+    items:["Opptil 8 sider","Alt i Basic","Design tilpasset din profil","Rediger innholdet selv (CMS)","Besøksstatistikk","2 endringsrunder"] },
   { name:"Premium", for:"For deg som skal selge, ta imot bestillinger eller nå flere markeder.", price:"7 990",
-    items:["Opptil 15 sider","Alt i Pro","Nettbutikk eller timebestilling","Flere språk","Utvidet SEO","3 endringsrunder","Høyest prioritet – påbegynnes først"] }
+    items:["Opptil 15 sider","Alt i Pro","Nettbutikk eller timebestilling","Flere språk","Utvidet SEO","3 endringsrunder"] }
 ];
 const check='<svg><use href="#i-check"/></svg>';
 document.querySelectorAll('[data-plans]').forEach(el=>{
@@ -889,7 +880,7 @@ f.addEventListener("submit",e=>{
     })
     .catch(err=>{
       notice.className="notice show";
-      notice.innerHTML=`<strong>Meldingen ble ikke sendt.</strong> ${err.message?err.message+". ":""}Prøv igjen, eller send e-post til <b>mikkelmoen41@gmail.com</b> eller ring <b>908 40 104</b>.`;
+      notice.innerHTML=`<strong>Meldingen ble ikke sendt.</strong> ${err.message?err.message+". ":""}Prøv igjen, eller send e-post til <b>Noviqsite@gmail.com</b> eller ring <b>908 40 104</b>.`;
     })
     .finally(()=>{btn.disabled=false;btn.innerHTML=btnHTML;});
 });
