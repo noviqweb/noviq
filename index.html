@@ -353,11 +353,11 @@ footer{border-top:1px solid var(--border);margin-top:var(--sec);padding:56px 0 4
   .nav ul a{padding:14px 12px;font-size:17px;height:auto}
   .nav ul a::after{left:12px;right:auto;width:24px;bottom:6px}
   .hero{padding:120px 0 0}
-  .silk{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 95%);mask-image:linear-gradient(180deg,#000 55%,transparent 95%)}.silk svg{inset:auto;left:auto;right:-5%;top:70px;width:220%;height:auto;opacity:.75}
+  .silk{-webkit-mask-image:none;mask-image:none}.silk svg{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 98%);mask-image:linear-gradient(180deg,#000 55%,transparent 98%);inset:auto;left:auto;right:-5%;top:70px;width:220%;height:auto;opacity:.75}
   .hero-in{padding-bottom:64px}
   .features li{justify-content:flex-start;padding:20px 4px}
   .features ul{grid-template-columns:1fr}
-  .features li+li::before{left:0;right:0;top:0;bottom:auto;width:auto;height:1px}
+  .features li+li::before,.features li:nth-child(3)::before{display:block;left:0;right:0;top:0;bottom:auto;width:auto;height:1px}
   .about{grid-template-columns:1fr}
   .nav-cta{display:none}
   .why{grid-template-columns:1fr}
@@ -372,6 +372,15 @@ footer{border-top:1px solid var(--border);margin-top:var(--sec);padding:56px 0 4
   details .ans{padding-right:0}
   .page-head{padding:116px 0 40px}
   .foot{grid-template-columns:1fr}
+}
+@media (max-width:760px),(pointer:coarse){
+  .silk .sa,.silk .sb,.silk .sc,.env i{animation:none}
+  .silk .glow{mix-blend-mode:normal}
+  .env i{filter:none}
+  .env .o1{background:radial-gradient(circle,rgba(91,155,255,.16),transparent 70%)}
+  .env .o2{background:radial-gradient(circle,rgba(91,155,255,.08),transparent 70%)}
+  header,.pill,.features,.plan{backdrop-filter:none;-webkit-backdrop-filter:none}
+  header{background:rgba(7,12,26,.96)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;transition-delay:0s!important;scroll-behavior:auto!important}
@@ -792,12 +801,13 @@ document.querySelectorAll('[data-plans]').forEach(el=>{
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 const HAS_GSAP=!!(window.gsap&&window.ScrollTrigger);
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
+const LITE=matchMedia("(max-width: 760px), (pointer: coarse)").matches; // mobil og nettbrett: vanlig scrolling, lettere effekter
 let smoother=null;
 if(HAS_GSAP){
   gsap.registerPlugin(ScrollTrigger);
-  if(window.ScrollSmoother&&!RM.matches){
+  if(window.ScrollSmoother&&!RM.matches&&!LITE){
     gsap.registerPlugin(ScrollSmoother);
-    smoother=ScrollSmoother.create({wrapper:"#smooth-wrapper",content:"#smooth-content",smooth:1.2,smoothTouch:.1,effects:false});
+    smoother=ScrollSmoother.create({wrapper:"#smooth-wrapper",content:"#smooth-content",smooth:1.2,effects:false});
     document.documentElement.classList.add("smooth");
   }
 }
@@ -942,6 +952,7 @@ function reveal(targets,opts={}){
 let heroX=null,heroY=null;
 function buildHero(root){
   const svg=root.querySelector(".silk svg");
+  if(LITE){gsap.from(svg,{opacity:0,duration:1.2,ease:"power2.out"});return;}
   gsap.from(root.querySelectorAll(".silk g"),{autoAlpha:0,x:120,y:-40,duration:1.8,ease:"expo.out",stagger:.15,delay:.1});
   gsap.fromTo(root.querySelectorAll(".silk .edge"),{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:2.2,ease:"power2.inOut",stagger:.15,delay:.4});
   gsap.to(svg,{yPercent:12,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
@@ -979,9 +990,9 @@ function animateView(v,withIntro){
 
     // Parallakse: teksten i hero glir litt saktere enn siden, fordelene flyter opp
     const hin=root.querySelector(".hero-in");
-    if(hin&&sceneOn)gsap.to(hin,{yPercent:18,autoAlpha:.35,ease:"none",scrollTrigger:{trigger:root.querySelector(".hero"),start:"top top",end:"bottom top",scrub:.8}});
+    if(hin&&sceneOn&&!LITE)gsap.to(hin,{yPercent:18,autoAlpha:.35,ease:"none",scrollTrigger:{trigger:root.querySelector(".hero"),start:"top top",end:"bottom top",scrub:.8}});
     const feats=root.querySelector(".features");
-    if(feats&&sceneOn)gsap.fromTo(feats.querySelectorAll("svg"),{y:10},{y:-10,ease:"none",stagger:.05,scrollTrigger:{trigger:feats,start:"top bottom",end:"bottom top",scrub:1}});
+    if(feats&&sceneOn&&!LITE)gsap.fromTo(feats.querySelectorAll("svg"),{y:10},{y:-10,ease:"none",stagger:.05,scrollTrigger:{trigger:feats,start:"top bottom",end:"bottom top",scrub:1}});
     // Med ScrollSmoother virker ikke position:sticky, så de festes her i stedet
     if(smoother)root.querySelectorAll(".split-intro, .faq-nav").forEach(el=>{
       const par=el.parentElement;
